@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Supplements Store</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات عامة ومتغيرات الألوان */
+        :root {
+            --bg-color: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --primary-color: #e60000;
+            --text-light: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* تأثير الظهور (Fade-In) */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        /* Header & Navbar */
+        header {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(rgba(13, 13, 13, 0.8), rgba(13, 13, 13, 0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop') center/cover;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Products Grid */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 أعمدة في الشاشات الكبيرة */
+            gap: 2rem;
+        }
+
+        /* Card Design */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(230, 0, 0, 0.2); /* ظل أحمر خفيف عند الـ Hover */
+        }
+
+        .img-container {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            background-color: #fff; /* خلفية بيضاء لإبراز المنتجات */
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 1rem;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.1); /* تأثير التكبير */
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            flex-grow: 1;
+        }
+
+        .card-price {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 0.6rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+        }
+
+        .social-links {
+            margin-bottom: 1rem;
+        }
+        
+        .social-links a {
+            color: var(--text-light);
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-text span {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr); /* عمودين في الأجهزة اللوحية */
+            }
+        }
+
+        @media (max-width: 576px) {
+            .grid {
+                grid-template-columns: 1fr; /* عمود واحد في الهواتف */
+            }
+            .nav-links {
+                display: none; /* إخفاء القائمة في الموبايل للتبسيط */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">Fitness <span>Supplements</span> Store</a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Supplements</a></li>
+                <li><a href="#">Best Sellers</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero fade-in">
+        <h1>Premium Protein & <span>Fitness Supplements</span></h1>
+        <p>Discover the best protein powders and fitness supplements with competitive prices in Egypt.</p>
+    </section>
+
+    <main class="container fade-in" style="animation-delay: 0.3s;">
+        <div class="grid">
+            
+            <div class="card">
+                <div class="img-container">
+                    <img src="images/1.jpg" alt="Optimum Nutrition Gold Standard Whey">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Optimum Nutrition Gold Standard Whey</h3>
+                    <p class="card-price">3,250 EGP</p>
+                    <button class="btn">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="images/2.jpg" alt="Dymatize ISO100 Hydrolyzed Whey">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Dymatize ISO100 Hydrolyzed Whey</h3>
+                    <p class="card-price">3,900 EGP</p>
+                    <button class="btn">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="images/3.jpg" alt="MuscleTech Nitro-Tech Whey Gold">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">MuscleTech Nitro-Tech Whey Gold</h3>
+                    <p class="card-price">2,950 EGP</p>
+                    <button class="btn">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="images/4.jpg" alt="Applied Nutrition Critical Whey">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Applied Nutrition Critical Whey</h3>
+                    <p class="card-price">2,450 EGP</p>
+                    <button class="btn">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="images/5.jpg" alt="Rule 1 R1 Protein Whey Blend">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Rule 1 R1 Protein Whey Blend</h3>
+                    <p class="card-price">2,850 EGP</p>
+                    <button class="btn">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="images/6.jpg" alt="BSN Syntha-6 Ultra Premium Protein">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">BSN Syntha-6 Ultra Premium Protein</h3>
+                    <p class="card-price">3,100 EGP</p>
+                    <button class="btn">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="images/7.jpg" alt="Kevin Levrone Gold Whey">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Kevin Levrone Gold Whey</h3>
+                    <p class="card-price">2,700 EGP</p>
+                    <button class="btn">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="images/8.jpg" alt="MyProtein Impact Whey Protein">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">MyProtein Impact Whey Protein</h3>
+                    <p class="card-price">2,600 EGP</p>
+                    <button class="btn">Buy Now</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="social-links">
+            <a href="#">Facebook</a> | 
+            <a href="#">Instagram</a> | 
+            <a href="#">Twitter</a>
+        </div>
+        <p class="footer-text">&copy; 2026 Fitness Supplements Store. All rights reserved.</p>
+        <p class="footer-text">Made for <span>Fitness Lovers</span></p>
+    </footer>
+
+</body>
+</html>
